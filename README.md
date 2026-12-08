@@ -21,6 +21,7 @@ The content is a sanitized publication derived from the private maintainer plann
 - [ATYA-018 implementation evidence](./reports/ATYA-018-IMPLEMENTATION.md)
 - [ATYA-024 GitHub App dispatch contract](./docs/ATYA-024-GITHUB-APP-DISPATCH.md)
 - [ATYA-019 immutable reference policy](./docs/ATYA-019-IMMUTABLE-REFERENCE-POLICY.md)
+- [Maintainer continuity and account-recovery plan](./docs/CONTINUITY.md)
 - [ATYA-019 implementation evidence](./reports/ATYA-019-IMPLEMENTATION.md)
 
 Security-sensitive issues contain only minimal public remediation summaries. Authorized maintainers use the listed private evidence reference to retrieve details through the private organization process.
