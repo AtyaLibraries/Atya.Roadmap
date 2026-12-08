@@ -1,0 +1,106 @@
+name: New package admission
+description: Propose a new PackageId (or promote a PARK package). Collects the evidence the Constitution's new-package test needs.
+title: "[admission] Atya.<Area>.<Name>"
+labels: ["type:admission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The Atya Package Constitution (`platform/CONSTITUTION.md`, section `decisionRules`) decides every proposed package that is
+        not in the catalog, and every PARK promotion. Answer all six questions with evidence. A question answered without
+        evidence counts as the failing answer. Nothing is built until the package is `BUILD` in the catalog; admission is a
+        Constitution amendment (a version bump), never an implicit change.
+  - type: input
+    id: package-id
+    attributes:
+      label: Proposed PackageId
+      description: "`Atya.{Area}.{Name}`, with an Area from the closed Area list. Banned names: `.Core`, `.Utilities`, `.Helpers`, `.Common`, `.Constants`."
+      placeholder: Atya.Messaging.Example
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of request
+      options:
+        - New package, not in the catalog
+        - Promotion of a PARK package (its named trigger has fired)
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose
+      description: One paragraph. What does a consumer get that they cannot get from the existing packages?
+    validations:
+      required: true
+  - type: textarea
+    id: named-adopter
+    attributes:
+      label: Named adopter and demand evidence (demand test)
+      description: |
+        External evidence of need: a user request (link), a consuming project (name and link), or a market gap event (for example
+        a licence change). The adopter must be named. "Might be useful" is not evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: platform-test
+    attributes:
+      label: Platform test
+      description: Does Microsoft ship, or actively invest in, this? Link the relevant `Microsoft.*` API or roadmap item. If yes, the package is CUT unless it is a thin opinion layer, honestly documented as such.
+    validations:
+      required: true
+  - type: textarea
+    id: ecosystem-test
+    attributes:
+      label: Ecosystem test
+      description: Does an entrenched OSS package own this? Name the candidates and the differentiation Atya can sustain as a solo maintainer.
+    validations:
+      required: true
+  - type: textarea
+    id: thesis-test
+    attributes:
+      label: Thesis test
+      description: How does it serve "errors, observability, reliability plumbing for production services"? If it does not, the answer is CUT regardless of demand.
+    validations:
+      required: true
+  - type: textarea
+    id: standalone-test
+    attributes:
+      label: Standalone test
+      description: List the internal dependencies (at most three, all in lower waves) and the wave. Confirm the package can be adopted alone.
+      placeholder: "Depends on: Atya.Foundation.Guards, Atya.Foundation.Results. Wave: 2."
+    validations:
+      required: true
+  - type: textarea
+    id: liability-test
+    attributes:
+      label: Liability test
+      description: Does it create unbounded maintenance (broker clients, protocol implementations) or security liability (cryptography, authentication)? If yes, the answer is CUT.
+    validations:
+      required: true
+  - type: textarea
+    id: adr
+    attributes:
+      label: ADR and reference composition
+      description: Link the ADR that records the decision, and say how the package will appear in the reference applications (`reference/README.md`, composed or excluded with a reason).
+    validations:
+      required: true
+  - type: textarea
+    id: park-trigger
+    attributes:
+      label: PARK trigger (promotion requests only)
+      description: The named trigger recorded in the catalog and the evidence that it has fired.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: The proposal does not re-implement `Microsoft.Extensions.*`, `System.*` or ASP.NET Core.
+          required: true
+        - label: No contract is proposed speculatively; it is extracted from a working implementation.
+          required: true
+        - label: I understand that admission is recorded as a Constitution amendment (version bump) and a catalog change, and that nothing is built before then.
+          required: true
