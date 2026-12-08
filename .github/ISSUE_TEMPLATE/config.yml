@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: The Constitution's new-package test
+    url: https://github.com/AtyaLibraries/Atya.Roadmap/blob/main/docs/designs/ATYA-075-reference-app.md
+    about: The design that introduced this admission form (decision D4). The rules themselves live in platform/CONSTITUTION.md, section decisionRules.
