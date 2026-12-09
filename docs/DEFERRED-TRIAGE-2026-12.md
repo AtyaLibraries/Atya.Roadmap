@@ -1,6 +1,6 @@
 # Deferred triage (2026-12-09)
 
-Status: Recommendation for Coordinator and owner review. No board status, label or issue was changed.
+Status: Approved by the owner as recommended and applied on 2026-12-09 (board Status, labels and issue state changed by the Coordinator's worker).
 
 ## Why now
 
@@ -39,7 +39,7 @@ How the recommendations were made:
 | 027 | Add self-tests for reusable workflows and composite actions | REJECT | `github-workflows` is archived. The monorepo has one CI workflow that every PR exercises. | |
 | 029 | Restore release-notes/tag/NuGet/API-baseline traceability | REJECT | The system of record is now the tag plus the publisher's sealed bundle and attestation (`RELEASING.md`). The gaps in the old repositories are historical and those repositories are archived. | |
 | 030 | Build Atya.Build.Sdk conformance fixtures (archetype-aware) | REJECT | Monorepo CI builds, tests and packs every package with validation on each PR, which acts as a standing fixture. Reopen on an SDK regression that CI missed. | |
-| 032 | Define and verify dependency-range and packed-nuspec policy | KEEP | A packed-graph check, merged with 147, must exist before the PostgreSql adapters ship 1.0.0. | M |
+| 032 | Define and verify dependency-range and packed-nuspec policy | KEEP | A packed-graph check, merged with 147. The PostgreSql adapters shipped 1.0.0 on 2026-12-09 without it, so do it now. | M |
 | 033 | Standardize review-time PublicAPI governance | REJECT | Package validation against the last published version already fails a breaking change in CI. Checked-in API files are review overhead for one maintainer. | |
 | 034 | Repair dependency-matrix ↔ csproj drift and machine-check it | KEEP | `ecosystem.json` `allowedDependencies` still holds the pre-3.0 edges, and ATYA-153 adds new ones. One script in monorepo CI would catch this. | S |
 | 036 | Fix build-pack-nuget for root-csproj template packs | REJECT | `github-workflows` is archived. Templates release through the central publisher with an explicit `package_project`. | |
@@ -86,13 +86,13 @@ How the recommendations were made:
 | 107 | Remediate or accept every security and dependency alert | KEEP | A one-time triage of alerts in the **active** repositories only: Atya, publisher, platform, the two templates and Atya.Admin. Do it in the final CI/CD window next to publisher#18. | S |
 | 119 | Define and adversarially test the golden template security baseline | REJECT | Fold it into 079's acceptance criteria instead of a separate task. The 5xx and health secrecy tests already exist in the reference app. | |
 | 137 | Adopt Foundation.Serialization fleet-wide and remove DictionaryKeyPolicy camelCasing | KEEP | Rescoped: the dictionary-key part shipped (Atya#43). Four sites still build their own Web options: the ProblemDetails handler, the HealthChecks writer, and the Client options and mapper. Needs three matrix edges. | S |
-| 147 | Add a non-web consumer conformance gate to the fleet audit | KEEP | Merge it with 032 into one packed-graph check: no forbidden `FrameworkReference` per archetype. It must exist before the new adapters ship. | S |
+| 147 | Add a non-web consumer conformance gate to the fleet audit | KEEP | Merge it with 032 into one packed-graph check: no forbidden `FrameworkReference` per archetype. The new adapters shipped 1.0.0 on 2026-12-09 without it, so do it now. | S |
 
 ## Keeps grouped by trigger
 
 | Trigger | Items | Effort |
 |---|---|---|
-| **Before the PostgreSql adapters' 1.0.0 (ATYA-153)** | 034 (matrix vs csproj check), 032 + 147 (one packed-graph check, non-web leak gate) | S, M, S |
+| **Now (the adapters shipped 1.0.0 on 2026-12-09 without these checks)** | 034 (matrix vs csproj check), 032 + 147 (one packed-graph check, non-web leak gate) | S, M, S |
 | **ATYA-153 Done (PLAN-V2 gate) and the owner's go** | 079 atya-api and atya-microservice templates (absorbs 119) | L |
 | **Reference app evidence (fired)** | 060 InMemory bounded history and semantics | M |
 | **Atya.Admin as named adopter** (production OTel export, React frontend reading ProblemDetails) | 052 (rescoped wire-shape unification), 066 → 067 (options once, then production controls), 068 → 070 (policy, then Metrics) | M, M, M, S, M |
